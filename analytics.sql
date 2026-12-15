@@ -1,0 +1,3 @@
+CREATE TABLE inbox (id INTEGER PRIMARY KEY, name TEXT NOT NULL, email TEXT NOT NULL, message TEXT NOT NULL, sent TEXT DEFAULT CURRENT_TIMESTAMP);
+--> statement-breakpoint
+CREATE TABLE counters (event TEXT NOT NULL, label TEXT NOT NULL, total INTEGER NOT NULL, PRIMARY KEY(event,label));

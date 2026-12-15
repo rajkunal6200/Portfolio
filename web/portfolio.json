@@ -1,0 +1,98 @@
+{
+  "profile": {
+    "name": "Kunal Raj",
+    "role": "AI & Backend Engineer",
+    "status": "Open to work",
+    "intro": "I build voice agents, real-time transcription tools and language apps with Python and FastAPI.",
+    "email": "kunalraj31012005@gmail.com",
+    "github": "https://github.com/rajkunal6200",
+    "linkedin": "https://in.linkedin.com/in/kunal-raj-474177296",
+    "photo": "",
+    "resume": "",
+    "location": "Bengaluru, India",
+    "college": "Dr Ambedkar Institute of Technology",
+    "degree": "B.E. in Artificial Intelligence and Machine Learning",
+    "years": "2023 — 2027",
+    "bio": "I'm drawn to what happens between someone speaking and an app responding. That curiosity took me from streaming audio over WebSockets to retrieving company records for a voice agent.",
+    "achievements": "At the Razorpay AI Buildathon, I built and pitched a conversational commerce agent with payment workflows. I also participated in the Adobe Hackathon and TVS E.P.I.C Challenge.",
+    "skills": "Python · FastAPI · REST APIs · Pydantic · SQL · PostgreSQL · SQLAlchemy · Schema design\nPrompt engineering · RAG · Embeddings · LangChain · React · TypeScript · Tailwind CSS\nGit · GitHub · Docker · Render · Vercel · Data structures and algorithms · OOP · DBMS · Operating systems · Computer networks",
+    "certificates": "Qualcomm Academy • AI Upskilling Certificate — Technical Foundation\nQualcomm Academy • AI Upskilling Certificate — Hands-on Development from Model to App"
+  },
+  "projects": [
+    {
+      "name": "AI Voice Agents",
+      "type": "CRM & ERP",
+      "summary": "A voice agent that connects customer calls to orders, inventory and appointments.",
+      "detail": "I separated company records with four access roles and built knowledge retrieval with FastEmbed and pgvector. The platform includes configurable connections for HubSpot, Google Calendar and messaging services. All 275 backend tests passed in CI.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "LiveKit",
+        "React",
+        "TypeScript",
+        "PostgreSQL",
+        "pgvector",
+        "FastEmbed",
+        "Docker"
+      ],
+      "demo": "https://ai-voice-agents-crm-erp-dashboard.onrender.com/",
+      "repo": "https://github.com/rajkunal6200/ai-voice-agents-crm-erp",
+      "art": "0",
+      "image": ""
+    },
+    {
+      "name": "MeetMind AI",
+      "type": "Meeting intelligence",
+      "summary": "Search a meeting, ask questions about it and export notes without storing raw audio.",
+      "detail": "I streamed 16 kHz audio from a microphone, browser tab or screen share over WebSockets to WhisperLive. PostgreSQL stores timestamped transcripts for search, while Ollama generates multilingual summaries and answers. Notes export to PDF, DOCX and Markdown.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "WhisperLive",
+        "Ollama",
+        "WebSockets",
+        "PostgreSQL",
+        "React"
+      ],
+      "demo": "https://meetmind-demo-web.onrender.com/login",
+      "repo": "https://github.com/rajkunal6200/Meet_Mind_AI",
+      "art": "1",
+      "image": ""
+    },
+    {
+      "name": "Polygot",
+      "type": "AI translation",
+      "summary": "A translator for text, speech and images that remembers the conversation.",
+      "detail": "I combined image text recognition, speech recognition and spoken playback with a FastAPI service. I refined the Gemini prompts and parsed structured responses so follow-up translations could use earlier messages in the session.",
+      "stack": [
+        "FastAPI",
+        "Gemini API",
+        "React",
+        "TypeScript",
+        "OCR",
+        "Text-to-speech"
+      ],
+      "demo": "https://ai-translation-tool.onrender.com/",
+      "repo": "https://github.com/rajkunal6200/Polygot",
+      "art": "2",
+      "image": ""
+    }
+  ],
+  "jobs": [
+    {
+      "title": "Full Stack Developer Intern",
+      "company": "Young Mind Creations Technology Pvt Ltd",
+      "dates": "Oct 2026 — Present · Remote",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Alembic"
+      ],
+      "description": "I built and deployed the Potter Community Web Platform for members to find products, scholarships and professional connections.",
+      "detail": "I implemented ranked search, personalized dashboards and role-based access. I also designed the PostgreSQL schemas and indexed queries behind member profiles and marketplace transactions."
+    }
+  ]
+}

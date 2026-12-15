@@ -1,0 +1,64 @@
+#finder{margin-left:auto;margin-right:16px;border:1px solid #ffffff32;border-radius:9px;font:14px monospace;padding:7px 10px;color:#d2c7ef}
+#lab{width:650px}#stage{padding:24px;overflow:auto;line-height:1.55;overflow-wrap:anywhere}
+#stage h3{margin:0 0 16px}#stage p{margin:10px 0 18px}
+#stage button,#stage a{display:inline-block;margin:4px 5px 4px 0}
+#stage a{color:#cbb3ff;text-decoration:underline}
+#stage button[aria-pressed=true],#stage .active{background:#dbcaff;color:#24163a}
+#stage .options{display:grid;gap:4px;margin-top:16px}
+#stage .options button{text-align:left;padding:13px 16px;border-radius:10px;font-size:16px}
+#stage .options button:focus,#stage .options button:hover{background:#372851}
+#stage .sample{padding:18px;background:#0b0a12;border-radius:16px;margin:16px 0;border:1px solid #38334c}
+#stage .sample p:last-child{margin-bottom:0}
+#stage .sample p{white-space:pre-wrap;color:#d4cfe1}
+#stage .sample .mine{margin:10px 0 10px auto}
+#stage select{margin:10px 0}#stage output{display:block;margin-top:12px;color:#97edd9}
+#stage .route{display:flex;align-items:center;gap:3px;margin:18px 0;flex-wrap:wrap}
+.route i{flex:1;height:2px;min-width:12px;background:linear-gradient(90deg,#4f447a 25%,#88ffee,#4f447a 75%);background-size:200%;animation:travel 1.9s linear infinite}
+@keyframes travel{to{background-position:-200%}}
+#cards article{position:relative}
+.try{display:flex;justify-content:space-between;align-items:center;border:1px solid #b99af955;background:#231c34;color:#e7dbff;font-size:15px;padding:12px 15px;border-radius:12px;width:100%;margin:0 0 18px}
+.try:hover,.try:focus-visible{background:#38285c;color:#fff}
+.try::after{content:'▶';font-size:12px}
+.preview-art{position:relative;overflow:hidden;cursor:pointer}
+.preview-art .custom-cover{display:block}
+.preview-art span{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#080810f7);padding:36px 15px 14px;color:white;font-size:14px;line-height:1.5;transform:translateY(100%);transition:transform .32s}
+.preview-art:hover span,.preview-art:focus-visible span{transform:none}
+
+
+
+
+
+#about .lab-block{border-top:1px solid #ffffff20;padding:32px 0}
+#about .lab-block p{margin:8px 0 16px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.stats div{background:#171421;border:1px solid #403651;border-radius:14px;padding:17px;min-width:120px;flex:1;color:#bbb5d1;font-size:14px}
+.stats strong{display:block;font-size:27px;color:#f6f1ff}
+#tech{display:grid;grid-template-columns:minmax(250px,380px) 1fr;gap:5%;align-items:center}
+#orbit{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid #b095ff44;margin:28px;background:radial-gradient(#57349944,transparent 69%);display:grid;place-items:center}
+#orbit:before{content:'';position:absolute;inset:22%;border:1px dashed #b499ff66;border-radius:50%}
+#orbit b{color:#d5c5ff;font-size:24px;max-width:52%;text-align:center;overflow-wrap:anywhere}
+#orbit button{position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;background:#181526;border:1px solid #76649f;border-radius:50%;font-weight:bold;color:#cbb4ff;display:grid;place-items:center;animation:spinTech 85s linear infinite}
+#orbit button svg{width:28px;height:28px}
+#orbit button:hover,#orbit button[aria-pressed=true]{border-color:#b7ffe9;box-shadow:0 0 22px #9285ff66}
+@keyframes spinTech{from{transform:rotate(var(--start)) translateX(var(--radius)) rotate(calc(-1 * var(--start)))}to{transform:rotate(calc(var(--start) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * var(--start) - 360deg))}}
+#orbit:hover button,#orbit:focus-within button,.paused #orbit button,.paused .route i{animation-play-state:paused}
+#orbit button{transform:rotate(var(--start)) translateX(var(--radius)) rotate(calc(-1 * var(--start)))}
+@media(max-width:760px){#finder{margin-right:8px}header .pill{margin-left:0}#tech{display:block}#orbit{width:min(66vw,290px);margin:38px auto}#orbit button{width:44px;height:44px;margin:-22px}#orbit b{font-size:18px}#stage{padding:16px}#analytics{padding:8px;font-size:13px}#studio .panelhead{gap:3px}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.actions .pill,#ask,#finder{transition:translate .2s ease-out,background .3s}}
+.preview-art{width:100%;text-align:left;display:block;flex:none}
+.preview-art .project-art{width:100%}
+#tech .stack button,#activity a{color:#cbb2ff;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+#activity a svg{width:16px;height:16px}
+#lab button{font-size:15px}
+#lab .sample small{display:block}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  body:not(.paused) .lab-block{animation:driftIn linear both;animation-timeline:view();animation-range:entry 0% cover 17%}
+  body:not(.paused) .preview-art .project-art:before{animation:focusIn linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  @keyframes focusIn{from{scale:1.16;opacity:.45}to{scale:1;opacity:1}}
+ }
+}
+.try::after{content:"";border-left:9px solid #cdb7ff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media(min-width:951px){.copy .try{margin-top:auto}.copy .try+details{margin-top:0}}
+#tech .stack{gap:16px}
+@media(max-width:410px){#studio .panelhead{padding:9px 7px;font-size:14px}#analytics{font-size:12px;padding:6px}}
