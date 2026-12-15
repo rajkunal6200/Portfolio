@@ -1,0 +1,27 @@
+name: Portfolio deployment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: true
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check portfolio
+        run: |
+          python -m py_compile main.py start.py
+          python -m json.tool web/portfolio.json >/dev/null
+          for f in web/*.js; do node --check "$f"; done
+      - name: Publish verified web assets
+        if: hashFiles('scripts/publish.py') != ''
+        run: python scripts/publish.py
