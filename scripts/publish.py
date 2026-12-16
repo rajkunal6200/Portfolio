@@ -31,12 +31,13 @@ for path in sorted(root.rglob("*")):
     files[name] = base64.b64encode(path.read_bytes()).decode("ascii")
 assert "index.html" in files and "portfolio.json" in files
 assert len(files)<=40 and sum(map(len,files.values()))<=11500000, "Release exceeds publishing limits"
-payload = json.dumps({"sha":SHA, "files":files}).encode()
+
 url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=" + parse.quote(SITE, safe="")
 identity = request.Request(url,headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
 with client.open(identity,timeout=20) as response:
     token = json.load(response)["value"]
-upload = request.Request(SITE+"/api/deploy", data=payload,headers={"Content-Type":"application/json","X-Deploy-Identity":token})
+payload = json.dumps({"sha":SHA, "files":files,"identity":token}).encode()
+upload = request.Request(SITE+"/api/deploy", data=payload,headers={"Content-Type":"application/json"})
 for attempt in range(3):
     try:
         with client.open(upload,timeout=60) as response:
