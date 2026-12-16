@@ -56,18 +56,17 @@ for attempt in range(3):
     time.sleep(5)
 client.addheaders = [("User-Agent", "Portfolio-Deployment-Check/1.0 (+https://github.com/rajkunal6200/Portfolio)"), ("Cache-Control","no-cache")]
 for attempt in range(5):
-    try:
-        with client.open(SITE+"/",timeout=20) as response:
-            deployed = response.headers.get("X-Portfolio-Commit")
-            if deployed == SHA and hashlib.sha256(response.read()).digest()==hashlib.sha256((root/"index.html").read_bytes()).digest():
-                print("Confirmed homepage checksum for", SHA)
-                break
-    except error.HTTPError as exc:
-        if exc.code == 403:
-            print("::warning::Public GET blocked for GitHub runner. Verified activation using server commit and file count only.")
-            break
-        if exc.code < 500:
-            raise
+    with client.open(SITE+"/api/deployment",timeout=20) as response:
+        deployed = json.load(response).get("sha")
+    with client.open(SITE+"/",timeout=20) as response:
+        page = response.read()
+    with client.open(SITE+"/style.css",timeout=20) as response:
+        css = response.read()
+    title = (root/"index.html").read_bytes().split(b"<title>",1)[1].split(b"</title>",1)[0]
+    checks = (deployed == SHA, title in page, hashlib.sha256(css).digest()==hashlib.sha256((root/"style.css").read_bytes()).digest())
+    print("Confirmed revision, homepage title, CSS checksum", checks, flush=True)
+    if all(checks):
+        break
     time.sleep(4)
 else:
     raise SystemExit("Production verification failed")
