@@ -48,9 +48,11 @@ async function initialize(){
   const res=await fetch('/api/portfolio',{cache:'no-store'});
   if(!res.ok)throw Error();
   const data=await res.json();
-  record=data.content;revision=data.revision;owner=data.owner;server=true;
+  record=data.content;revision=data.revision;owner=data.owner===true;server=true;
   localLogin=data.local===true;
-  $('#edit').hidden=!owner;
+  // The normal portfolio never displays an edit control, even to its owner.
+  // Keep the hidden #edit trigger only for verified owners or local admin login.
+  if(!owner&&!localLogin) $('#edit').remove();
  }catch{
   record=await (await fetch('portfolio.json')).json();
   $('#toast').textContent='Showing the original portfolio. Reload to reconnect to saved changes.';
