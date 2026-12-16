@@ -4,6 +4,14 @@
 
 An interactive portfolio for Kunal Raj, with project demos, scroll animations, skill exploration and a FastAPI editor. This repository contains the standalone FastAPI edition. The live site runs on separate managed hosting.
 
+## Automatic deployment
+
+Every push to [main](https://github.com/rajkunal6200/Portfolio/tree/main) triggers [Portfolio deployment](https://github.com/rajkunal6200/Portfolio/actions/workflows/portfolio.yml). To publish, commit your edits under `web/` and push them to main. The job checks Python and JavaScript syntax and parses the portfolio JSON. It signs in using a short-lived GitHub Actions OIDC identity, uploads the web files, and checks the [active commit](https://kunal-raj-signal-lab.dotingcornbread3.chatgpt.site/api/deployment) and homepage against the repository.
+
+The production host runs a separate Worker API. Python and SQLite changes affect the standalone FastAPI edition only. Saved editor content takes precedence over web/portfolio.json. Releases do not replace owner permissions, uploads, counters or inbox records.
+
+Keep credentials out of web/. The job publishes up to 40 public files (about 8 MB total) in the supported HTML, CSS, JavaScript, JSON, image, PDF and WOFF2 formats. Use the Actions tab to inspect a failure or run the workflow manually on main. To roll back, revert the relevant change and push the revert to main.
+
 ## Run on macOS
 
 Open the repository folder in VS Code. Use Python 3.11 or newer and run in Terminal
